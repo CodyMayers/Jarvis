@@ -4,6 +4,8 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.prebuilt import create_react_agent
 from tools.terminal_commands import windows_command
 from tools.file_operations import read_code, write_code
+from tools.apply_patch import apply_patch
+from tools.directory_commands import list_directory
 
 
 class Jarvis:
@@ -15,7 +17,7 @@ class Jarvis:
         """
         self.agent = create_react_agent(
             model=ChatOllama(model="gpt-oss:20b"),
-            tools=[windows_command, read_code, write_code],
+            tools=[windows_command, read_code, write_code, apply_patch, list_directory],
             prompt=SYSTEM_PROMPT,
             checkpointer=InMemorySaver(),
         )
