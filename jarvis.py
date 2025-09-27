@@ -1,17 +1,23 @@
-from langgraph.prebuilt import create_react_agent
+import uuid
 from langchain_ollama import ChatOllama
 from langgraph.checkpoint.memory import InMemorySaver
-import uuid
-from tools.terminal_commands import execute_terminal_command
+from langgraph.prebuilt import create_react_agent
+from tools.terminal_commands import windows_command
+from tools.file_operations import read_code, write_code
 
-    
+
 class Jarvis:
-    def __init__(self, conversation_id: str | None=None) -> None:
-        self.config = {"configurable": {"thread_id": conversation_id or str(uuid.uuid4())}}
+    def __init__(self, conversation_id: str | None = None) -> None:
+        self.config = {"configurable": {
+            "thread_id": conversation_id or str(uuid.uuid4())}}
+        SYSTEM_PROMPT = """
+        You are J.A.R.V.I.S., a software development assistant.
+        """
         self.agent = create_react_agent(
             model=ChatOllama(model="gpt-oss:20b"),
+            tools=[windows_command, read_code, write_code],
+            prompt=SYSTEM_PROMPT,
             checkpointer=InMemorySaver(),
-            tools=[execute_terminal_command]
         )
 
     def query(self, prompt: str) -> str:
