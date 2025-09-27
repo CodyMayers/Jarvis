@@ -2,6 +2,7 @@ from langgraph.prebuilt import create_react_agent
 from langchain_ollama import ChatOllama
 from langgraph.checkpoint.memory import InMemorySaver
 import uuid
+from tools.terminal_commands import execute_terminal_command
 
     
 class Jarvis:
@@ -10,7 +11,7 @@ class Jarvis:
         self.agent = create_react_agent(
             model=ChatOllama(model="gpt-oss:20b"),
             checkpointer=InMemorySaver(),
-            tools=[]
+            tools=[execute_terminal_command]
         )
 
     def query(self, prompt: str) -> str:
