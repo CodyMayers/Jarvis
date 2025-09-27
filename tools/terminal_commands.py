@@ -3,7 +3,6 @@ import subprocess
 
 def windows_command(command: str) -> str:
     """ Executes a Windows terminal command and returns its output."""
-    print(f"windows_command {command}")
     try:
         result = subprocess.run(command, shell=True, check=True,
                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
